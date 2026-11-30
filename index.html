@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据沙箱平台 - 开发工作台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col overflow-hidden bg-[#f0f2f5] text-[14px] text-gray-700">
+    <!-- 顶部导航栏 -->
+    <header class="h-14 bg-[#1c7ffd] flex justify-between items-center px-6 text-white shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-cubes-stacked text-2xl"></i>
+            <span class="text-lg font-medium tracking-wider ml-1">数据沙箱平台</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative cursor-pointer hover:text-gray-200 transition-colors" onclick="window.location.href=\'my_messages.html\'">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#1c7ffd] leading-none">20</span>
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer hover:text-gray-200 transition-colors">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=yiyun&backgroundColor=b6e3f4" alt="avatar" class="w-8 h-8 rounded-full border border-blue-300 bg-white">
+                <span>yiyun</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <div class="flex-1 flex overflow-hidden">
+<!-- 左侧导航 -->
+<aside class="w-[220px] bg-white border-r border-gray-200 shrink-0 overflow-y-auto">
+    <div id="developer-side-nav" class="py-4"></div>
+</aside>
+
+<script src="./developer_nav.js"></script>
+
+<!-- 右侧内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f0f2f5]">
+<div id="developer-top-nav" class="h-[52px] bg-white border-b border-gray-200 px-6 flex items-center gap-2 shrink-0 overflow-x-auto"></div>
+            <!-- 核心内容容器 -->
+            <div class="flex-1 p-6 flex flex-col gap-5 overflow-y-auto">
+                
+                <!-- 欢迎头部 -->
+                <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-5 shadow-sm relative overflow-hidden flex flex-col justify-center min-h-[100px]">
+                    <img src="./images/img01.png" class="absolute left-0 right-0 top-0 bottom-0 w-[100%] w-full h-[110px] z-0 pointer-events-none" alt="welcome">
+                    <h1 class="text-2xl font-bold text-[#303133] mb-4 relative z-10 tracking-wider">欢迎登录，yiyun！</h1>
+                    <div class="flex items-center gap-12 text-[#606266] text-[14px] relative z-10">
+                        <div class="flex items-center">
+                            <span class="text-[#909399]">单位名称：</span>
+                            <span class="font-medium">山东亿云信息技术有限公司</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-[#909399]">开发者名称：</span>
+                            <span class="font-medium">开发者一号</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 任务导航 -->
+                <div class="bg-gradient-to-r from-[#eef2ff] to-[#e6f0ff] rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 relative overflow-hidden">
+                    <img src="./images/navigation_bg.png" class="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none z-0" alt="nav-bg">
+                    <div class="relative z-10">
+                        <div class="flex items-center">
+                            <h2 class="text-[16px] font-bold text-[#1c7ffd] mr-4 whitespace-nowrap">开发导航</h2>
+
+                            <div class="relative flex-1">
+                                <!-- 进度条线 -->
+                                <div class="absolute top-[43px] left-[1%] right-[1%] h-1.5 bg-gradient-to-r from-[#718df2] via-[#8ba3f7] to-[#b3c7fa] rounded-full z-0"></div>
+
+                                <div class="flex justify-between relative z-10">
+                                    <!-- Step 1 -->
+                                    <div class="flex flex-col items-center flex-1 px-1">
+                                        <div class="bg-white rounded-lg px-2 py-1.5 flex items-center gap-1 text-[12px] border border-blue-50 shadow-sm flex-wrap justify-center mb-2">
+                                            <div class="w-4 h-4 rounded-full bg-[#5a8bfb] text-white flex items-center justify-center text-[10px] font-bold shrink-0">1</div>
+                                            <span class="text-[#5a8bfb] font-bold">数据查看</span>
+                                            <span class="text-gray-200">|</span>
+                                            <a href="scene_center.html?nav=sandbox-task" class="text-[#606266] hover:text-[#5a8bfb] transition-colors">开发任务</a>
+                                        </div>
+                                        <div class="w-3 h-3 rounded-full bg-white border-2 border-[#5a8bfb] z-10 shadow-sm"></div>
+                                    </div>
+
+                                    <!-- Step 2 -->
+                                    <div class="flex flex-col items-center flex-1 px-1 mt-10">
+                                        <div class="w-3 h-3 rounded-full bg-white border-2 border-[#36c2aa] z-10 shadow-sm mb-2"></div>
+                                        <div class="bg-white rounded-lg px-2 py-1.5 flex items-center gap-1 text-[12px] border border-blue-50 shadow-sm flex-wrap justify-center">
+                                            <div class="w-4 h-4 rounded-full bg-[#36c2aa] text-white flex items-center justify-center text-[10px] font-bold shrink-0">2</div>
+                                            <span class="text-[#36c2aa] font-bold">数据开发</span>
+                                            <span class="text-gray-200">|</span>
+                                            <a href="test_zone_guide.html?nav=sandbox-test-doc" class="text-[#606266] hover:text-[#36c2aa] transition-colors">测试区使用说明</a>
+                                            <span class="text-gray-200">|</span>
+                                            <a href="#" class="text-[#c0c4cc] cursor-not-allowed" title="暂无页面">在线开发</a>
+                                            <span class="text-gray-200">|</span>
+                                            <a href="#" class="text-[#c0c4cc] cursor-not-allowed">离线开发</a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Step 3 -->
+                                    <div class="flex flex-col items-center flex-1 px-1">
+                                        <div class="bg-white rounded-lg px-2 py-1.5 flex items-center gap-1 text-[12px] border border-blue-50 shadow-sm flex-wrap justify-center mb-2">
+                                            <div class="w-4 h-4 rounded-full bg-[#7a6df4] text-white flex items-center justify-center text-[10px] font-bold shrink-0">3</div>
+                                            <span class="text-[#7a6df4] font-bold">模型部署</span>
+                                            <span class="text-gray-200">|</span>
+                                            <a href="image_upload.html?nav=dev-model-upload" class="text-[#606266] hover:text-[#7a6df4] transition-colors">镜像上传</a>
+                                            <span class="text-gray-200">|</span>
+                                            <a href="model_deploy_list.html?nav=dev-model-register" class="text-[#606266] hover:text-[#7a6df4] transition-colors">模型部署</a>
+                                            <span class="text-gray-200">|</span>
+                                            <a href="deployed_model_list.html?nav=dev-model-registered" class="text-[#606266] hover:text-[#7a6df4] transition-colors">模型管理</a>
+                                        </div>
+                                        <div class="w-3 h-3 rounded-full bg-white border-2 border-[#7a6df4] z-10 shadow-sm"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-5 flex-1 min-h-[300px]">
+                    <!-- 任务列表 -->
+                    <div class="flex-1 bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 flex flex-col">
+                        <div class="flex justify-between items-center mb-5">
+                            <h2 class="text-[16px] font-bold text-[#303133]">任务列表</h2>
+                            <a href="scene_center.html?nav=sandbox-task" class="text-sm text-gray-400 hover:text-[#1c7ffd] flex items-center">查看更多 <i class="fa-solid fa-angle-right ml-1 text-xs"></i></a>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 flex-1 content-start">
+                            <!-- Task Card 1 -->
+                            <div onclick="window.location.href='scene_detail.html'" class="group relative bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden flex flex-col h-[140px] transition-all hover:shadow-lg hover:border-blue-200 cursor-pointer">
+                                <div class="absolute inset-0 bg-gradient-to-br from-[#ffffff] via-[#f0f6ff] to-[#e1edff] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+                                    <svg class="absolute bottom-0 right-0 w-full h-full opacity-60 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                        <path d="M100,100 L100,40 C80,70 50,90 0,100 Z" fill="rgba(64,158,255,0.06)"></path>
+                                        <path d="M100,100 L100,0 C70,40 30,80 0,100 Z" fill="rgba(64,158,255,0.04)"></path>
+                                    </svg>
+                                </div>
+                                <div class="relative z-10 p-4 flex flex-col h-full">
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="w-9 h-9 rounded-full bg-[#1c7ffd] text-white flex items-center justify-center text-base shadow-sm shrink-0">
+                                                <i class="fa-solid fa-envelope"></i>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="text-[#303133] font-bold text-[14px] truncate w-28" title="zh测试任务_0310">zh测试任务_0310</span>
+                                                <span class="text-[#909399] text-[11px] mt-0.5">任务ID：CJ20260310001</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-[#1c7ffd] text-white px-2 py-0.5 rounded-full text-[10px] flex items-center shadow-sm whitespace-nowrap">
+                                            <i class="fa-solid fa-clipboard-check mr-1 text-[9px]"></i> 已创建
+                                        </div>
+                                    </div>
+                                    <div class="border-b border-gray-100 mb-2 group-hover:border-blue-100 transition-colors duration-300"></div>
+                                    <div class="flex flex-col gap-1.5 mb-auto">
+                                        <span class="text-[#606266] text-[12px] truncate" title="任务描述：zh测试任务描述">任务描述：zh测试任务描述</span>
+                                    </div>
+                                    <div class="flex items-center text-[#909399] text-[11px]">
+                                        任务更新时间：2026-03-10 10:00:00
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Task Card 2 -->
+                            <div onclick="window.location.href='scene_detail.html'" class="group relative bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden flex flex-col h-[140px] transition-all hover:shadow-lg hover:border-blue-200 cursor-pointer">
+                                <div class="absolute inset-0 bg-gradient-to-br from-[#ffffff] via-[#f0f6ff] to-[#e1edff] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+                                    <svg class="absolute bottom-0 right-0 w-full h-full opacity-60 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                        <path d="M100,100 L100,40 C80,70 50,90 0,100 Z" fill="rgba(64,158,255,0.06)"></path>
+                                        <path d="M100,100 L100,0 C70,40 30,80 0,100 Z" fill="rgba(64,158,255,0.04)"></path>
+                                    </svg>
+                                </div>
+                                <div class="relative z-10 p-4 flex flex-col h-full">
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="w-9 h-9 rounded-full bg-[#1c7ffd] text-white flex items-center justify-center text-base shadow-sm shrink-0">
+                                                <i class="fa-solid fa-database"></i>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="text-[#303133] font-bold text-[14px] truncate w-28" title="公积金数据任务_0815">公积金数据任务_0815</span>
+                                                <span class="text-[#909399] text-[11px] mt-0.5">任务ID：CJ20260815002</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-[#1c7ffd] text-white px-2 py-0.5 rounded-full text-[10px] flex items-center shadow-sm whitespace-nowrap">
+                                            <i class="fa-solid fa-clipboard-check mr-1 text-[9px]"></i> 已创建
+                                        </div>
+                                    </div>
+                                    <div class="border-b border-gray-100 mb-2 group-hover:border-blue-100 transition-colors duration-300"></div>
+                                    <div class="flex flex-col gap-1.5 mb-auto">
+                                        <span class="text-[#606266] text-[12px] truncate" title="任务描述：公积金数据处理任务">任务描述：公积金数据处理任务</span>
+                                    </div>
+                                    <div class="flex items-center text-[#909399] text-[11px]">
+                                        任务更新时间：2026-08-15 14:30:00
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Task Card 3 -->
+                            <div onclick="window.location.href='scene_detail.html'" class="group relative bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden flex flex-col h-[140px] transition-all hover:shadow-lg hover:border-blue-200 cursor-pointer">
+                                <div class="absolute inset-0 bg-gradient-to-br from-[#ffffff] via-[#f0f6ff] to-[#e1edff] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+                                    <svg class="absolute bottom-0 right-0 w-full h-full opacity-60 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                        <path d="M100,100 L100,40 C80,70 50,90 0,100 Z" fill="rgba(64,158,255,0.06)"></path>
+                                        <path d="M100,100 L100,0 C70,40 30,80 0,100 Z" fill="rgba(64,158,255,0.04)"></path>
+                                    </svg>
+                                </div>
+                                <div class="relative z-10 p-4 flex flex-col h-full">
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="w-9 h-9 rounded-full bg-[#1c7ffd] text-white flex items-center justify-center text-base shadow-sm shrink-0">
+                                                <i class="fa-solid fa-file-pen"></i>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="text-[#303133] font-bold text-[14px] truncate w-28" title="测试离线任务_0602">测试离线任务_0602</span>
+                                                <span class="text-[#909399] text-[11px] mt-0.5">任务ID：CJ20260602001</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-[#1c7ffd] text-white px-2 py-0.5 rounded-full text-[10px] flex items-center shadow-sm whitespace-nowrap">
+                                            <i class="fa-solid fa-clipboard-check mr-1 text-[9px]"></i> 已创建
+                                        </div>
+                                    </div>
+                                    <div class="border-b border-gray-100 mb-2 group-hover:border-blue-100 transition-colors duration-300"></div>
+                                    <div class="flex flex-col gap-1.5 mb-auto">
+                                        <span class="text-[#606266] text-[12px] truncate" title="任务描述：测试离线任务描述">任务描述：测试离线任务描述</span>
+                                    </div>
+                                    <div class="flex items-center text-[#909399] text-[11px]">
+                                        任务更新时间：2026-06-02 10:00:00
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Task Card 4 -->
+                            <div onclick="window.location.href='scene_detail.html'" class="group relative bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden flex flex-col h-[140px] transition-all hover:shadow-lg hover:border-blue-200 cursor-pointer">
+                                <div class="absolute inset-0 bg-gradient-to-br from-[#ffffff] via-[#f0f6ff] to-[#e1edff] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
+                                    <svg class="absolute bottom-0 right-0 w-full h-full opacity-60 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                        <path d="M100,100 L100,40 C80,70 50,90 0,100 Z" fill="rgba(64,158,255,0.06)"></path>
+                                        <path d="M100,100 L100,0 C70,40 30,80 0,100 Z" fill="rgba(64,158,255,0.04)"></path>
+                                    </svg>
+                                </div>
+                                <div class="relative z-10 p-4 flex flex-col h-full">
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="w-9 h-9 rounded-full bg-[#1c7ffd] text-white flex items-center justify-center text-base shadow-sm shrink-0">
+                                                <i class="fa-solid fa-circle-check"></i>
+                                            </div>
+                                            <div class="flex flex-col">
+                                                <span class="text-[#303133] font-bold text-[14px] truncate w-28" title="社保核验模型_0420">社保核验模型_0420</span>
+                                                <span class="text-[#909399] text-[11px] mt-0.5">任务ID：CJ20260420003</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-[#1c7ffd] text-white px-2 py-0.5 rounded-full text-[10px] flex items-center shadow-sm whitespace-nowrap">
+                                            <i class="fa-solid fa-clipboard-check mr-1 text-[9px]"></i> 已创建
+                                        </div>
+                                    </div>
+                                    <div class="border-b border-gray-100 mb-2 group-hover:border-blue-100 transition-colors duration-300"></div>
+                                    <div class="flex flex-col gap-1.5 mb-auto">
+                                        <span class="text-[#606266] text-[12px] truncate" title="任务描述：社保核验模型开发">任务描述：社保核验模型开发</span>
+                                    </div>
+                                    <div class="flex items-center text-[#909399] text-[11px]">
+                                        任务更新时间：2026-04-20 16:00:00
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 消息提醒 -->
+                    <div class="w-[400px] bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 flex flex-col shrink-0">
+                        <div class="flex justify-between items-center mb-5">
+                            <h2 class="text-[16px] font-bold text-[#303133]">消息提醒</h2>
+                            <a href="my_messages.html" class="text-sm text-gray-400 hover:text-[#1c7ffd] flex items-center">查看更多 <i class="fa-solid fa-angle-right ml-1 text-xs"></i></a>
+                        </div>
+
+                        <div class="flex flex-col gap-1 flex-1 overflow-y-auto pr-1">
+                            <div class="flex items-center gap-3 px-2 py-2.5 hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div class="w-2 h-2 rounded-full bg-[#f56c6c] shrink-0"></div>
+                                <div class="flex-1 min-w-0 text-[#303133] text-[13px] truncate">数据申请已通过审核</div>
+                                <div class="text-[#909399] text-[12px] shrink-0">2024-01-25 10:30</div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-2 py-2.5 hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div class="w-2 h-2 rounded-full bg-[#f56c6c] shrink-0"></div>
+                                <div class="flex-1 min-w-0 text-[#303133] text-[13px] truncate">模型部署申请待您审核</div>
+                                <div class="text-[#909399] text-[12px] shrink-0">2024-01-24 16:20</div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-2 py-2.5 hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div class="w-2 h-2 rounded-full bg-[#f56c6c] shrink-0"></div>
+                                <div class="flex-1 min-w-0 text-[#303133] text-[13px] truncate">开发任务已完成</div>
+                                <div class="text-[#909399] text-[12px] shrink-0">2024-01-24 09:15</div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-2 py-2.5 hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div class="w-2 h-2 rounded-full bg-gray-300 shrink-0"></div>
+                                <div class="flex-1 min-w-0 text-[#606266] text-[13px] truncate">数据授权即将到期提醒通知</div>
+                                <div class="text-[#909399] text-[12px] shrink-0">2024-01-23 14:00</div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-2 py-2.5 hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div class="w-2 h-2 rounded-full bg-gray-300 shrink-0"></div>
+                                <div class="flex-1 min-w-0 text-[#606266] text-[13px] truncate">镜像上传成功</div>
+                                <div class="text-[#909399] text-[12px] shrink-0">2024-01-22 11:45</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </main>
+    </div>
+</body>
+</html>

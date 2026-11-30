@@ -67,13 +67,13 @@
                 <!-- 业务概览 -->
                 <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6">
                     <h2 class="text-[16px] font-bold text-[#303133] mb-5">业务概览</h2>
-                    <div class="grid grid-cols-4 gap-5">
+                    <div class="grid grid-cols-5 gap-5">
                         <div class="flex items-center gap-4 p-5 rounded-lg border border-gray-100 bg-gradient-to-r from-blue-50 to-white hover:shadow-md transition-shadow">
                             <div class="w-12 h-12 rounded-full bg-[#1c7ffd] text-white flex items-center justify-center text-xl shrink-0">
                                 <i class="fa-solid fa-cloud-arrow-up"></i>
                             </div>
                             <div>
-                                <div class="text-[#909399] text-[13px] mb-1">已发布资源</div>
+                                <div class="text-[#909399] text-[13px] mb-1">已公开数据资源</div>
                                 <div class="text-[28px] font-bold text-[#303133] leading-none">12</div>
                             </div>
                         </div>
@@ -100,8 +100,17 @@
                                 <i class="fa-solid fa-cube"></i>
                             </div>
                             <div>
-                                <div class="text-[#909399] text-[13px] mb-1">数据模型统计</div>
+                                <div class="text-[#909399] text-[13px] mb-1">已公开数据模型</div>
                                 <div class="text-[28px] font-bold text-[#303133] leading-none">6</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-5 rounded-lg border border-gray-100 bg-gradient-to-r from-pink-50 to-white hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-full bg-pink-500 text-white flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-shield-cube"></i>
+                            </div>
+                            <div>
+                                <div class="text-[#909399] text-[13px] mb-1">自用数据模型</div>
+                                <div class="text-[28px] font-bold text-[#303133] leading-none">4</div>
                             </div>
                         </div>
                     </div>
@@ -120,15 +129,15 @@
                                 <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-lg shrink-0">
                                     <i class="fa-solid fa-file-signature"></i>
                                 </div>
-                                <div class="text-[#303133] font-medium group-hover:text-[#1c7ffd] transition-colors">数据资源审核</div>
+                                <div class="text-[#303133] font-medium group-hover:text-[#1c7ffd] transition-colors">数据申请审核</div>
                             </a>
 
-                            <a href="data_resource_renew_audit.html?nav=pending-renew" class="relative flex items-center gap-3 p-3 rounded-lg m-2 border border-gray-100 hover:border-[#1c7ffd] hover:bg-blue-50 transition-colors group">
-                                <div class="absolute -top-2 -right-2 bg-[#f56c6c] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full z-10">2</div>
-                                <div class="w-10 h-10 rounded-full bg-green-100 text-green-500 flex items-center justify-center text-lg shrink-0">
-                                    <i class="fa-solid fa-refresh"></i>
+                            <a href="online_dev_audit.html?nav=pending-online-dev" class="relative flex items-center gap-3 p-3 rounded-lg m-2 border border-gray-100 hover:border-[#1c7ffd] hover:bg-blue-50 transition-colors group">
+                                <div class="absolute -top-2 -right-2 bg-[#f56c6c] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full z-10">3</div>
+                                <div class="w-10 h-10 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-code"></i>
                                 </div>
-                                <div class="text-[#303133] font-medium group-hover:text-[#1c7ffd] transition-colors">资源续期审核</div>
+                                <div class="text-[#303133] font-medium group-hover:text-[#1c7ffd] transition-colors">在线开发审核</div>
                             </a>
 
                             <a href="model_deploy_audit.html?nav=pending-deploy" class="relative flex items-center gap-3 p-3 rounded-lg m-2 border border-gray-100 hover:border-[#1c7ffd] hover:bg-blue-50 transition-colors group">
@@ -136,7 +145,7 @@
                                 <div class="w-10 h-10 rounded-full bg-blue-100 text-[#1c7ffd] flex items-center justify-center text-lg shrink-0">
                                     <i class="fa-solid fa-cube"></i>
                                 </div>
-                                <div class="text-[#303133] font-medium group-hover:text-[#1c7ffd] transition-colors">模型注册部署</div>
+                                <div class="text-[#303133] font-medium group-hover:text-[#1c7ffd] transition-colors">模型注册审核</div>
                             </a>
 
                             <a href="model_change_audit.html?nav=pending-change" class="relative flex items-center gap-3 p-3 rounded-lg m-2 border border-gray-100 hover:border-[#1c7ffd] hover:bg-blue-50 transition-colors group">
@@ -144,7 +153,23 @@
                                 <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-500 flex items-center justify-center text-lg shrink-0">
                                     <i class="fa-solid fa-code-branch"></i>
                                 </div>
-                                <div class="text-[#303133] font-medium group-hover:text-[#1c7ffd] transition-colors">模型变更部署</div>
+                                <div class="text-[#303133] font-medium group-hover:text-[#1c7ffd] transition-colors">模型变更审核</div>
+                            </a>
+
+                            <a href="model_apply_audit.html?nav=pending-model-apply" class="relative flex items-center gap-3 p-3 rounded-lg m-2 border border-gray-100 hover:border-[#1c7ffd] hover:bg-blue-50 transition-colors group">
+                                <div class="absolute -top-2 -right-2 bg-[#f56c6c] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full z-10">1</div>
+                                <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-500 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-file-circle-plus"></i>
+                                </div>
+                                <div class="text-[#303133] font-medium group-hover:text-[#1c7ffd] transition-colors">模型申请审核</div>
+                            </a>
+
+                            <a href="quota_audit.html?nav=pending-quota" class="relative flex items-center gap-3 p-3 rounded-lg m-2 border border-gray-100 hover:border-[#1c7ffd] hover:bg-blue-50 transition-colors group">
+                                <div class="absolute -top-2 -right-2 bg-[#f56c6c] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full z-10">2</div>
+                                <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-500 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-sliders"></i>
+                                </div>
+                                <div class="text-[#303133] font-medium group-hover:text-[#1c7ffd] transition-colors">配额分配审核</div>
                             </a>
 
                         </div>
@@ -160,7 +185,7 @@
                         <div class="flex flex-col gap-1 flex-1 overflow-y-auto pr-1">
                             <div class="flex items-center gap-3 px-2 py-2.5 hover:bg-gray-50 transition-colors cursor-pointer">
                                 <div class="w-2 h-2 rounded-full bg-[#f56c6c] shrink-0"></div>
-                                <div class="flex-1 min-w-0 text-[#303133] text-[13px] truncate">数据资源申请已通过审核</div>
+                                <div class="flex-1 min-w-0 text-[#303133] text-[13px] truncate">数据申请已通过审核</div>
                                 <div class="text-[#909399] text-[12px] shrink-0">2024-01-25 10:30</div>
                             </div>
 
@@ -178,7 +203,7 @@
 
                             <div class="flex items-center gap-3 px-2 py-2.5 hover:bg-gray-50 transition-colors cursor-pointer">
                                 <div class="w-2 h-2 rounded-full bg-gray-300 shrink-0"></div>
-                                <div class="flex-1 min-w-0 text-[#606266] text-[13px] truncate">数据资源授权即将到期提醒通知</div>
+                                <div class="flex-1 min-w-0 text-[#606266] text-[13px] truncate">数据授权即将到期提醒通知</div>
                                 <div class="text-[#909399] text-[12px] shrink-0">2024-01-23 14:00</div>
                             </div>
 

@@ -1,8 +1,9 @@
 const developerTopNavItems = [
-    { id: 'workbench', label: '工作台', href: 'workbench.html' },
-    { id: 'resource', label: '资源中心', href: 'data_source_manage.html?nav=resource-datasource' },
-    { id: 'sandbox', label: '数据沙箱', href: 'scene_center.html?nav=sandbox-task' },
-    { id: 'model', label: '数据模型', href: 'image_repo_manage.html?nav=result-repo' },
+    { id: 'workbench', label: '工作台', href: 'index.html' },
+    { id: 'resource', label: '数据中心', href: 'data_source_manage.html?nav=resource-source' },
+    { id: 'sandbox', label: '数据沙箱', href: 'dept_quota_manage.html?nav=sandbox-quota-dept' },
+    { id: 'devmanage', label: '开发管理', href: 'online_dev_list.html?nav=sandbox-online-dev' },
+    { id: 'model', label: '产品超市', href: 'model_market.html?nav=model-market' },
     { id: 'approval', label: '审批中心', href: 'data_resource_apply.html?nav=initiated-resource' },
     { id: 'monitor', label: '监控中心', href: 'call_alarm.html?nav=monitor-call' },
     { id: 'help', label: '帮助中心', href: 'help_center.html?nav=help' }
@@ -10,36 +11,35 @@ const developerTopNavItems = [
 
 const developerSideNavMap = {
     workbench: [
-        { type: 'link', label: '开发工作台', href: 'workbench.html', navKey: 'workbench-home', icon: 'fa-desktop' },
+        { type: 'link', label: '开发工作台', href: 'index.html', navKey: 'workbench-home', icon: 'fa-desktop' },
         { type: 'link', label: '管理工作台', href: 'admin_workbench.html', navKey: 'workbench-admin', icon: 'fa-chart-line' }
     ],
     resource: [
         {
             type: 'group',
-            label: '数据资源接入',
+            label: '数据接入',
             icon: 'fa-plug',
             children: [
-                { type: 'link', label: '数据源管理', href: 'data_source_manage.html?nav=resource-source', navKey: 'resource-source' },
-                { type: 'link', label: '对外数据发布', href: '', navKey: 'resource-publish', disabled: true },
-                { type: 'link', label: '对外数据分类', href: '', navKey: 'resource-category', disabled: true },
-                { type: 'link', label: '自用数据管理', href: 'own_data_manage.html?nav=resource-own', navKey: 'resource-own' }
+                { type: 'link', label: '数据源管理', href: 'data_source_manage.html?nav=resource-source', navKey: 'resource-source', disabled: true },
+                { type: 'link', label: '数据注册管理', href: 'own_data_manage.html?nav=resource-own', navKey: 'resource-own' },
+                { type: 'link', label: '数据分类', href: '', navKey: 'resource-category', disabled: true }
             ]
         },
         {
             type: 'group',
-            label: '数据资源申请',
+            label: '数据申请',
             icon: 'fa-file-signature',
             children: [
-                { type: 'link', label: '资源超市', href: 'resource_supermarket.html?nav=resource-market', navKey: 'resource-market' },
-                { type: 'link', label: '已申请数据资源', href: 'applied_data_resources.html?nav=resource-applied', navKey: 'resource-applied' }
+                { type: 'link', label: '数据超市', href: 'resource_supermarket.html?nav=resource-market', navKey: 'resource-market' },
+                { type: 'link', label: '已申请数据', href: 'applied_data_resources.html?nav=resource-applied', navKey: 'resource-applied' }
             ]
         },
         {
             type: 'group',
-            label: '数据资源授权',
+            label: '数据授权',
             icon: 'fa-key',
             children: [
-                { type: 'link', label: '已授权数据资源', href: 'authorized_data_resources.html?nav=resource-authorized', navKey: 'resource-authorized' }
+                { type: 'link', label: '已授权数据', href: 'authorized_data_resources.html?nav=resource-authorized', navKey: 'resource-authorized' }
             ]
         }
     ],
@@ -50,7 +50,7 @@ const developerSideNavMap = {
             icon: 'fa-chart-pie',
             children: [
                 { type: 'link', label: '总配额管理', href: '', navKey: 'sandbox-quota-total', disabled: true },
-                { type: 'link', label: '部门配额管理', href: '', navKey: 'sandbox-quota-dept', disabled: true }
+                { type: 'link', label: '部门配额管理', href: 'dept_quota_manage.html?nav=sandbox-quota-dept', navKey: 'sandbox-quota-dept' }
             ]
         },
         {
@@ -69,23 +69,22 @@ const developerSideNavMap = {
             label: '测试区',
             icon: 'fa-vial',
             children: [
-                { type: 'link', label: '测试区使用说明', href: '', navKey: 'sandbox-test-doc', disabled: true },
+                { type: 'link', label: '测试区使用说明', href: 'test_zone_guide.html?nav=sandbox-test-doc', navKey: 'sandbox-test-doc' },
                 { type: 'link', label: '库表权限查看', href: '', navKey: 'sandbox-test-auth', disabled: true },
                 { type: 'link', label: '库表资源查看', href: '', navKey: 'sandbox-test-resource-db', disabled: true },
                 { type: 'link', label: '接口资源查看', href: '', navKey: 'sandbox-test-resource-api', disabled: true }
             ]
-        },
-        { type: 'link', label: '开发任务', href: 'scene_center.html?nav=sandbox-task', navKey: 'sandbox-task', icon: 'fa-tasks' }
+        }
     ],
-    model: [
+    devmanage: [
+        { type: 'link', label: '开发任务', href: 'scene_center.html?nav=sandbox-task', navKey: 'sandbox-task', icon: 'fa-list-check' },
         {
             type: 'group',
-            label: '开发成果管理',
-            icon: 'fa-code-branch',
+            label: '在线开发管理',
+            icon: 'fa-code',
             children: [
-                { type: 'link', label: '镜像仓库管理', href: 'image_repo_manage.html?nav=result-repo', navKey: 'result-repo' },
-                { type: 'link', label: '镜像上传', href: 'image_upload.html?nav=result-upload', navKey: 'result-upload' },
-                { type: 'link', label: 'API列表', href: 'api_list.html?nav=result-api', navKey: 'result-api' }
+                { type: 'link', label: '在线开发', href: 'online_dev_list.html?nav=sandbox-online-dev', navKey: 'sandbox-online-dev' },
+                { type: 'link', label: '我的接口', href: 'my_api_list.html?nav=dev-my-api', navKey: 'dev-my-api' }
             ]
         },
         {
@@ -93,27 +92,18 @@ const developerSideNavMap = {
             label: '模型管理',
             icon: 'fa-cube',
             children: [
-                { type: 'link', label: '模型注册', href: 'model_deploy_list.html?nav=model-register', navKey: 'model-register' },
-                { type: 'link', label: '已注册模型', href: 'deployed_model_list.html?nav=model-registered', navKey: 'model-registered' }
+                { type: 'link', label: '镜像仓库管理', href: 'image_repo_manage.html?nav=dev-model-repo', navKey: 'dev-model-repo' },
+                { type: 'link', label: '镜像上传', href: 'image_upload.html?nav=dev-model-upload', navKey: 'dev-model-upload' },
+                { type: 'link', label: '模型注册', href: 'model_deploy_list.html?nav=dev-model-register', navKey: 'dev-model-register' },
+                { type: 'link', label: '已注册模型', href: 'deployed_model_list.html?nav=dev-model-registered', navKey: 'dev-model-registered' }
             ]
         },
-        {
-                            type: 'group',
-                            label: '模型申请',
-                            icon: 'fa-paper-plane',
-                            children: [
-                                { type: 'link', label: '模型超市', href: 'model_market.html?nav=model-market', navKey: 'model-market' },
-                                { type: 'link', label: '已申请模型', href: 'model_applied.html?nav=model-applied', navKey: 'model-applied' }
-                            ]
-                        },
-                        {
-                            type: 'group',
-                            label: '模型授权',
-                            icon: 'fa-key',
-                            children: [
-                                { type: 'link', label: '已授权模型', href: 'model_authorized.html?nav=model-authorized', navKey: 'model-authorized' }
-                            ]
-                        }
+        { type: 'link', label: '开发者管理', href: 'dev_team.html?nav=sandbox-dev-team', navKey: 'sandbox-dev-team', icon: 'fa-users' }
+    ],
+    model: [
+        { type: 'link', label: '产品申请', href: 'model_market.html?nav=model-market', navKey: 'model-market', icon: 'fa-store' },
+        { type: 'link', label: '已申请产品', href: 'model_applied.html?nav=model-applied', navKey: 'model-applied', icon: 'fa-file-signature' },
+        { type: 'link', label: '已授权产品', href: 'model_authorized.html?nav=model-authorized', navKey: 'model-authorized', icon: 'fa-key' }
     ],
     approval: [
         {
@@ -121,11 +111,11 @@ const developerSideNavMap = {
             label: '已发起',
             icon: 'fa-paper-plane',
             children: [
-                { type: 'link', label: '数据资源申请工单', href: 'data_resource_apply.html?nav=initiated-resource', navKey: 'initiated-resource' },
-                { type: 'link', label: '数据资源续期工单', href: 'data_resource_renew.html?nav=initiated-renew', navKey: 'initiated-renew' },
-                { type: 'link', label: '模型部署申请工单', href: 'model_deploy_work_order.html?nav=initiated-deploy', navKey: 'initiated-deploy' },
-                { type: 'link', label: '模型变更申请工单', href: 'model_change_work_order.html?nav=initiated-change', navKey: 'initiated-change' },
-                { type: 'link', label: '模型申请工单', href: 'model_apply_work_order.html?nav=initiated-model-apply', navKey: 'initiated-model-apply' }
+                { type: 'link', label: '数据申请工单', href: 'data_resource_apply.html?nav=initiated-resource', navKey: 'initiated-resource' },
+                { type: 'link', label: '模型注册工单', href: 'model_deploy_work_order.html?nav=initiated-deploy', navKey: 'initiated-deploy' },
+                { type: 'link', label: '模型变更工单', href: 'model_change_work_order.html?nav=initiated-change', navKey: 'initiated-change' },
+                { type: 'link', label: '模型申请工单', href: 'model_apply_work_order.html?nav=initiated-model-apply', navKey: 'initiated-model-apply' },
+                { type: 'link', label: '配额申请工单', href: 'quota_apply_work_order.html?nav=initiated-quota', navKey: 'initiated-quota' }
             ]
         },
         {
@@ -134,10 +124,11 @@ const developerSideNavMap = {
             icon: 'fa-clock',
             children: [
                 { type: 'link', label: '数据资源审核', href: 'data_resource_audit.html?nav=pending-resource', navKey: 'pending-resource' },
-                { type: 'link', label: '数据续期审核', href: 'data_resource_renew_audit.html?nav=pending-renew', navKey: 'pending-renew' },
-                { type: 'link', label: '模型注册部署', href: 'model_deploy_audit.html?nav=pending-deploy', navKey: 'pending-deploy' },
-                { type: 'link', label: '模型变更部署', href: 'model_change_audit.html?nav=pending-change', navKey: 'pending-change' },
-                { type: 'link', label: '模型申请审核', href: 'model_apply_audit.html?nav=pending-model-apply', navKey: 'pending-model-apply' }
+                { type: 'link', label: '在线开发审核', href: 'online_dev_audit.html?nav=pending-online-dev', navKey: 'pending-online-dev' },
+                { type: 'link', label: '模型注册审核', href: 'model_deploy_audit.html?nav=pending-deploy', navKey: 'pending-deploy' },
+                { type: 'link', label: '模型变更审核', href: 'model_change_audit.html?nav=pending-change', navKey: 'pending-change' },
+                { type: 'link', label: '模型申请审核', href: 'model_apply_audit.html?nav=pending-model-apply', navKey: 'pending-model-apply' },
+                { type: 'link', label: '配额分配审核', href: 'quota_audit.html?nav=pending-quota', navKey: 'pending-quota' }
             ]
         }
     ],
@@ -160,9 +151,8 @@ const developerSideNavMap = {
 };
 
 const developerPathDefaults = {
-    'workbench.html': { group: 'workbench', navKey: 'workbench-home' },
+    'index.html': { group: 'workbench', navKey: 'workbench-home' },
     'admin_workbench.html': { group: 'workbench', navKey: 'workbench-admin' },
-    'data_resources.html': { group: 'sandbox', navKey: 'sandbox-quota' },
     'own_data_manage.html': { group: 'resource', navKey: 'resource-own' },
     'own_data_manage_add.html': { group: 'resource', navKey: 'resource-own' },
     'own_data_manage_add_step2.html': { group: 'resource', navKey: 'resource-own' },
@@ -172,18 +162,26 @@ const developerPathDefaults = {
     'authorized_data_resources.html': { group: 'resource', navKey: 'resource-authorized' },
     'data_source_manage.html': { group: 'resource', navKey: 'resource-source' },
     'data_resource_apply.html': { group: 'approval', navKey: 'initiated-resource' },
-    'scene_center.html': { group: 'sandbox', navKey: 'sandbox-task' },
-    'scene_detail.html': { group: 'sandbox', navKey: 'sandbox-quota' },
-    'dev_team.html': { group: 'sandbox', navKey: 'sandbox-test' },
-    'dev_task_create.html': { group: 'sandbox', navKey: 'sandbox-task' },
-    'image_repo_manage.html': { group: 'model', navKey: 'result-repo' },
-    'image_upload.html': { group: 'model', navKey: 'result-upload' },
-    'api_list.html': { group: 'model', navKey: 'result-api' },
-    'model_deploy_list.html': { group: 'model', navKey: 'model-register' },
-    'model_deploy_add.html': { group: 'model', navKey: 'model-register' },
-    'model_deploy_add_step2.html': { group: 'model', navKey: 'model-register' },
-    'model_deploy_add_step3.html': { group: 'model', navKey: 'model-register' },
-    'deployed_model_list.html': { group: 'model', navKey: 'model-registered' },
+    'dept_quota_manage.html': { group: 'sandbox', navKey: 'sandbox-quota-dept' },
+    'quota_apply_work_order.html': { group: 'approval', navKey: 'initiated-quota' },
+    'quota_audit.html': { group: 'approval', navKey: 'pending-quota' },
+    'scene_center.html': { group: 'devmanage', navKey: 'sandbox-task' },
+    'online_dev_list.html': { group: 'devmanage', navKey: 'sandbox-online-dev' },
+    'online_dev_add.html': { group: 'devmanage', navKey: 'sandbox-online-dev' },
+    'online_dev_workbench.html': { group: 'devmanage', navKey: 'sandbox-online-dev' },
+    'online_dev.html': { group: 'devmanage', navKey: 'sandbox-online-dev' },
+    'my_api_list.html': { group: 'devmanage', navKey: 'dev-my-api' },
+    'scene_detail.html': { group: 'devmanage', navKey: 'sandbox-task' },
+    'data_resources.html': { group: 'devmanage', navKey: 'sandbox-task' },
+    'dev_team.html': { group: 'devmanage', navKey: 'sandbox-dev-team' },
+    'dev_task_create.html': { group: 'devmanage', navKey: 'sandbox-task' },
+    'image_repo_manage.html': { group: 'devmanage', navKey: 'dev-model-repo' },
+    'image_upload.html': { group: 'devmanage', navKey: 'dev-model-upload' },
+    'model_deploy_list.html': { group: 'devmanage', navKey: 'dev-model-register' },
+    'model_deploy_add.html': { group: 'devmanage', navKey: 'dev-model-register' },
+    'model_deploy_add_step2.html': { group: 'devmanage', navKey: 'dev-model-register' },
+    'model_deploy_add_step3.html': { group: 'devmanage', navKey: 'dev-model-register' },
+    'deployed_model_list.html': { group: 'devmanage', navKey: 'dev-model-registered' },
     'model_deploy_work_order.html': { group: 'approval', navKey: 'initiated-deploy' },
     'model_change_work_order.html': { group: 'approval', navKey: 'initiated-change' },
     'resource_alert.html': { group: 'monitor', navKey: 'monitor-call' },
@@ -191,15 +189,14 @@ const developerPathDefaults = {
     'quota_alarm.html': { group: 'monitor', navKey: 'monitor-quota' },
     'help_center.html': { group: 'help', navKey: 'help' },
     'data_resource_audit.html': { group: 'approval', navKey: 'pending-resource' },
-    'data_resource_renew.html': { group: 'approval', navKey: 'initiated-renew' },
-    'data_resource_renew_audit.html': { group: 'approval', navKey: 'pending-renew' },
+    'online_dev_audit.html': { group: 'approval', navKey: 'pending-online-dev' },
     'model_deploy_audit.html': { group: 'approval', navKey: 'pending-deploy' },
     'model_change_audit.html': { group: 'approval', navKey: 'pending-change' },
     'model_apply_work_order.html': { group: 'approval', navKey: 'initiated-model-apply' },
     'model_apply_audit.html': { group: 'approval', navKey: 'pending-model-apply' },
-    'model_change_record.html': { group: 'model', navKey: 'model-market' },
-    'offline_model_list.html': { group: 'model', navKey: 'model-registered' },
-    'capability_pack_list.html': { group: 'model', navKey: 'model-market' },
+    'model_change_record.html': { group: 'devmanage', navKey: 'dev-model-register' },
+    'offline_model_list.html': { group: 'devmanage', navKey: 'dev-model-registered' },
+    'capability_pack_list.html': { group: 'devmanage', navKey: 'dev-model-register' },
     'model_market.html': { group: 'model', navKey: 'model-market' },
     'model_applied.html': { group: 'model', navKey: 'model-applied' },
     'model_authorized.html': { group: 'model', navKey: 'model-authorized' }
@@ -221,9 +218,9 @@ Object.keys(developerSideNavMap).forEach((groupId) => {
 
 function getDeveloperNavState() {
     const url = new URL(window.location.href);
-    const currentPath = window.location.pathname.split('/').pop() || 'workbench.html';
+    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
     const currentNav = url.searchParams.get('nav');
-    const fallback = developerPathDefaults[currentPath] || developerPathDefaults['workbench.html'];
+    const fallback = developerPathDefaults[currentPath] || developerPathDefaults['index.html'];
     const activeGroup = currentNav ? (developerNavKeyToGroup[currentNav] || fallback.group) : fallback.group;
     const activeNav = currentNav || fallback.navKey;
 
