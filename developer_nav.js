@@ -2,7 +2,7 @@ const developerTopNavItems = [
     { id: 'workbench', label: '工作台', href: 'index.html' },
     { id: 'resource', label: '数据中心', href: 'data_source_manage.html?nav=resource-source' },
     { id: 'sandbox', label: '数据沙箱', href: 'dept_quota_manage.html?nav=sandbox-quota-dept' },
-    { id: 'devmanage', label: '开发管理', href: 'online_dev_list.html?nav=sandbox-online-dev' },
+    { id: 'devmanage', label: '开发中心', href: 'scene_center.html?nav=sandbox-task' },
     { id: 'model', label: '产品超市', href: 'model_market.html?nav=model-market' },
     { id: 'approval', label: '审批中心', href: 'data_resource_apply.html?nav=initiated-resource' },
     { id: 'monitor', label: '监控中心', href: 'call_alarm.html?nav=monitor-call' },
