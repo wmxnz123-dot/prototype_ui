@@ -61,20 +61,12 @@
                 <div class="bg-white rounded-lg shadow-[0_2px_12px_0_rgba(0,0,0,0.05)] p-6 shrink-0">
                     <div class="grid grid-cols-3 gap-x-8 gap-y-4">
                         <div class="flex items-center gap-3">
-                            <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">任务名称：</label>
-                            <input type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
-                        </div>
-                        <div class="flex items-center gap-3">
                             <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">接口名称：</label>
                             <input type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
                         </div>
-                        <div id="searchConditionDevMode" class="hidden flex items-center gap-3">
-                            <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">开发方式：</label>
-                            <select class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd] appearance-none bg-white">
-                                <option value="">全部</option>
-                                <option value="wizard">向导模式</option>
-                                <option value="sql">SQL模式</option>
-                            </select>
+                        <div class="flex items-center gap-3">
+                            <label class="text-[#606266] whitespace-nowrap w-[110px] text-right">所属任务：</label>
+                            <input type="text" placeholder="请输入" class="flex-1 h-8 px-3 border border-gray-300 rounded text-[13px] focus:outline-none focus:border-[#1c7ffd]">
                         </div>
                         <div id="searchBtnGroup" class="flex justify-end gap-3 col-span-1">
                             <button class="h-8 px-5 border border-gray-300 rounded text-[#606266] hover:text-[#1c7ffd] hover:border-[#1c7ffd] transition-colors text-[13px] flex items-center gap-1">
@@ -82,9 +74,6 @@
                             </button>
                             <button class="h-8 px-5 bg-[#1c7ffd] text-white rounded hover:bg-blue-600 transition-colors text-[13px] flex items-center gap-1">
                                 <i class="fa-solid fa-magnifying-glass"></i> 查询
-                            </button>
-                            <button id="searchToggleBtn" onclick="toggleSearchCondition()" class="text-[#1c7ffd] text-[13px] flex items-center gap-1 hover:opacity-80 transition-opacity">
-                                展开 <i class="fa-solid fa-angle-down text-[10px]"></i>
                             </button>
                         </div>
                     </div>
@@ -108,10 +97,25 @@
                             <thead class="bg-[#f8f8f9] text-[#909399] font-medium sticky top-0 z-10 shadow-[0_1px_0_0_#f0f0f0]">
                                 <tr>
                                     <th class="py-3 px-4 w-16 text-center">序号</th>
-                                    <th class="py-3 px-4">任务名称</th>
-                                    <th class="py-3 px-4">任务ID</th>
                                     <th class="py-3 px-4">接口名称</th>
-                                    <th class="py-3 px-4">是否公开</th>
+                                    <th class="py-3 px-4">所属任务</th>
+                                    <th class="py-3 px-4">任务ID</th>
+                                    <th class="py-3 px-4 text-center relative">
+                                        <div class="flex items-center justify-center gap-1">
+                                            <span>是否公开</span>
+                                            <i class="fa-solid fa-filter text-gray-400 text-[10px] cursor-pointer" onclick="toggleColumnFilter('isPublicFilter', event)"></i>
+                                        </div>
+                                        <div id="isPublicFilter" class="hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded shadow-lg p-3 z-30 w-[140px]">
+                                            <div class="space-y-2 mb-3">
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px]"><input type="checkbox" class="w-3.5 h-3.5"> 是</label>
+                                                <label class="flex items-center gap-2 cursor-pointer text-[13px]"><input type="checkbox" class="w-3.5 h-3.5"> 否</label>
+                                            </div>
+                                            <div class="flex justify-end gap-2">
+                                                <button class="text-[#1c7ffd] text-[13px]" onclick="closeColumnFilter('isPublicFilter')">确定</button>
+                                                <button class="text-[#1c7ffd] text-[13px]" onclick="closeColumnFilter('isPublicFilter')">重置</button>
+                                            </div>
+                                        </div>
+                                    </th>
                                     <th class="py-3 px-4 text-center relative">
                                         <div class="flex items-center justify-center gap-1">
                                             <span>状态</span>
@@ -137,10 +141,10 @@
                             <tbody class="divide-y divide-gray-100">
                                 <tr class="hover:bg-gray-50 transition-colors">
                                     <td class="py-3 px-4 text-center">1</td>
+                                    <td class="py-3 px-4">公积金开户信息查询接口</td>
                                     <td class="py-3 px-4">单位公积金开户</td>
                                     <td class="py-3 px-4 font-mono text-[#303133]">CJ20250714001</td>
-                                    <td class="py-3 px-4">公积金开户信息查询接口</td>
-                                    <td class="py-3 px-4">是</td>
+                                    <td class="py-3 px-4 text-center">是</td>
                                     <td class="py-3 px-4 text-center">
                                         <span class="inline-flex items-center justify-center h-6 px-2.5 bg-blue-50 text-[#1c7ffd] rounded-sm text-[12px] border border-blue-200">
                                             <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>待审核
@@ -156,10 +160,10 @@
                                 </tr>
                                 <tr class="hover:bg-gray-50 transition-colors">
                                     <td class="py-3 px-4 text-center">2</td>
+                                    <td class="py-3 px-4">企业工商信息核验接口</td>
                                     <td class="py-3 px-4">企业基础信息查询</td>
                                     <td class="py-3 px-4 font-mono text-[#303133]">CJ20260706002</td>
-                                    <td class="py-3 px-4">企业工商信息核验接口</td>
-                                    <td class="py-3 px-4">否</td>
+                                    <td class="py-3 px-4 text-center">否</td>
                                     <td class="py-3 px-4 text-center">
                                         <span class="inline-flex items-center justify-center h-6 px-2.5 bg-green-50 text-green-600 rounded-sm text-[12px] border border-green-200">
                                             <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>已完成
@@ -174,10 +178,10 @@
                                 </tr>
                                 <tr class="hover:bg-gray-50 transition-colors">
                                     <td class="py-3 px-4 text-center">3</td>
+                                    <td class="py-3 px-4">社保缴纳明细查询接口</td>
                                     <td class="py-3 px-4">社保信息查询</td>
                                     <td class="py-3 px-4 font-mono text-[#303133]">CJ20260705003</td>
-                                    <td class="py-3 px-4">社保缴纳明细查询接口</td>
-                                    <td class="py-3 px-4">否</td>
+                                    <td class="py-3 px-4 text-center">否</td>
                                     <td class="py-3 px-4 text-center">
                                         <span class="inline-flex items-center justify-center h-6 px-2.5 bg-red-50 text-red-600 rounded-sm text-[12px] border border-red-200">
                                             <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>已退回
@@ -194,10 +198,10 @@
                                 </tr>
                                 <tr class="hover:bg-gray-50 transition-colors">
                                     <td class="py-3 px-4 text-center">4</td>
+                                    <td class="py-3 px-4">营销名单查询接口</td>
                                     <td class="py-3 px-4">营销活动名单查询</td>
                                     <td class="py-3 px-4 font-mono text-[#303133]">CJ20260702004</td>
-                                    <td class="py-3 px-4">营销名单查询接口</td>
-                                    <td class="py-3 px-4">否</td>
+                                    <td class="py-3 px-4 text-center">否</td>
                                     <td class="py-3 px-4 text-center">
                                         <span class="inline-flex items-center justify-center h-6 px-2.5 bg-gray-50 text-gray-500 rounded-sm text-[12px] border border-gray-200">
                                             <i class="fa-solid fa-circle text-[8px] mr-1.5"></i>已撤回
@@ -276,7 +280,7 @@
             <div class="p-6 space-y-4">
                 <!-- 概览 -->
                 <div id="ddt-overview">
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-4">
                         <div class="bg-white rounded-lg p-5 shadow-sm">
                             <div class="flex items-center justify-between mb-4">
                                 <h3 class="font-bold text-[#303133] text-[15px]">调用信息</h3>
@@ -509,22 +513,6 @@ ORDER BY t1.create_time DESC</pre>
     </div>
 
     <script>
-        function toggleSearchCondition() {
-            const devMode = document.getElementById('searchConditionDevMode');
-            const btn = document.getElementById('searchToggleBtn');
-            const btnGroup = document.getElementById('searchBtnGroup');
-            const expanded = !devMode.classList.contains('hidden');
-            if (expanded) {
-                devMode.classList.add('hidden');
-                btnGroup.classList.remove('col-span-2');
-                btn.innerHTML = '展开 <i class="fa-solid fa-angle-down text-[10px]"></i>';
-            } else {
-                devMode.classList.remove('hidden');
-                btnGroup.classList.add('col-span-2');
-                btn.innerHTML = '收起 <i class="fa-solid fa-angle-up text-[10px]"></i>';
-            }
-        }
-
         function toggleColumnFilter(id, event) {
             event.stopPropagation();
             const el = document.getElementById(id);

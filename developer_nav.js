@@ -84,7 +84,8 @@ const developerSideNavMap = {
             icon: 'fa-code',
             children: [
                 { type: 'link', label: '在线开发', href: 'online_dev_list.html?nav=sandbox-online-dev', navKey: 'sandbox-online-dev' },
-                { type: 'link', label: '我的接口', href: 'my_api_list.html?nav=dev-my-api', navKey: 'dev-my-api' }
+                { type: 'link', label: '我的接口', href: 'my_api_list.html?nav=dev-my-api', navKey: 'dev-my-api' },
+                { type: 'link', label: '接口清单', href: 'api_inventory.html?nav=dev-api-inventory', navKey: 'dev-api-inventory' }
             ]
         },
         {
@@ -197,6 +198,7 @@ const developerPathDefaults = {
     'model_change_record.html': { group: 'devmanage', navKey: 'dev-model-register' },
     'offline_model_list.html': { group: 'devmanage', navKey: 'dev-model-registered' },
     'capability_pack_list.html': { group: 'devmanage', navKey: 'dev-model-register' },
+    'api_inventory.html': { group: 'devmanage', navKey: 'dev-api-inventory' },
     'model_market.html': { group: 'model', navKey: 'model-market' },
     'model_applied.html': { group: 'model', navKey: 'model-applied' },
     'model_authorized.html': { group: 'model', navKey: 'model-authorized' }
